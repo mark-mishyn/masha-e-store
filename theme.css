@@ -60,6 +60,12 @@ header nav a strong {
   background-clip: text;
   font-size: 1.1rem;
   letter-spacing: 0.04em;
+  display: inline-block;
+  cursor: pointer;
+}
+
+header nav a strong:hover {
+  animation: rubberBand 0.7s both;
 }
 
 /* Primary buttons — gradient fill */
