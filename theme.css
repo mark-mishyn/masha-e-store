@@ -115,6 +115,16 @@ kbd {
   color: #ff6bff;
 }
 
+/* Product cards — scale on hover */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 8px 32px rgba(255, 107, 255, 0.2);
+}
+
 /* Category cards on homepage */
 .category-card {
   background: #2a2845;
