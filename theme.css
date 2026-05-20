@@ -1,0 +1,137 @@
+/* BTStore — Y2K Neon Theme
+   Load after Pico CSS. Requires data-theme="dark" on <html>. */
+
+[data-theme="dark"] {
+  --pico-background-color: #1c1a2e;
+  --pico-card-background-color: #2a2845;
+  --pico-card-sectioning-background-color: #2a2845;
+  --pico-color: #ffffff;
+  --pico-muted-color: #9994cc;
+  --pico-h1-color: #ffffff;
+  --pico-h2-color: #ffffff;
+  --pico-h3-color: #ffffff;
+  --pico-h4-color: #ffffff;
+  --pico-h5-color: #ffffff;
+  --pico-h6-color: #ffffff;
+  --pico-primary: #ff6bff;
+  --pico-primary-background: #ff6bff;
+  --pico-primary-hover-background: #e555e5;
+  --pico-primary-focus: rgba(255, 107, 255, 0.3);
+  --pico-primary-inverse: #ffffff;
+  --pico-border-color: #3a3860;
+  --pico-card-border-color: #3a3860;
+  --pico-muted-border-color: #3a3860;
+  --pico-form-element-background-color: #2a2845;
+  --pico-form-element-selected-background-color: #3a3860;
+  --pico-form-element-border-color: #3a3860;
+  --pico-form-element-color: #ffffff;
+  --pico-form-element-placeholder-color: #9994cc;
+  --pico-form-element-active-border-color: #ff6bff;
+  --pico-form-element-focus-color: rgba(255, 107, 255, 0.25);
+  --pico-table-border-color: #3a3860;
+  --pico-table-row-stripped-background-color: rgba(255, 107, 255, 0.04);
+}
+
+/* Header & Footer */
+header.container,
+body > header {
+  background: #13112a;
+  border-bottom: 1px solid #3a3860;
+}
+
+footer.container,
+body > footer {
+  background: #13112a;
+  border-top: 1px solid #3a3860;
+}
+
+footer small,
+footer a {
+  color: #554f80;
+}
+
+/* Logo — gradient text */
+header nav a strong {
+  background: linear-gradient(90deg, #ff6bff, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+/* Primary buttons — gradient fill */
+[role="button"]:not(.outline):not(.secondary):not(.contrast),
+button:not(.outline):not(.secondary):not(.contrast):not([type="reset"]) {
+  background: linear-gradient(90deg, #ff6bff, #00e5ff);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+[role="button"]:not(.outline):not(.secondary):not(.contrast):hover,
+button:not(.outline):not(.secondary):not(.contrast):not([type="reset"]):hover {
+  background: linear-gradient(90deg, #e555e5, #00cadf);
+  border-color: transparent;
+}
+
+/* Outline buttons — neon border */
+[role="button"].outline,
+button.outline,
+a[role="button"].outline {
+  background: transparent;
+  border: 1.5px solid #ff6bff;
+  color: #ff6bff;
+}
+
+[role="button"].outline:hover,
+button.outline:hover,
+a[role="button"].outline:hover {
+  background: rgba(255, 107, 255, 0.1);
+  color: #ff6bff;
+}
+
+/* Price — gradient text */
+.price {
+  background: linear-gradient(90deg, #ff6bff, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+/* Size badges */
+kbd {
+  background: #2a2845;
+  border: 1px solid #ff6bff;
+  color: #ff6bff;
+}
+
+/* Category cards on homepage */
+.category-card {
+  background: #2a2845;
+  border: 1px solid #3a3860;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(90deg, #ff6bff, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero neon badge */
+.neon-badge {
+  display: inline-block;
+  border: 1px solid #ff6bff;
+  color: #ff6bff;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 3px;
+}
