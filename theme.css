@@ -34,7 +34,8 @@
 
 /* Header & Footer */
 header.container,
-body > header {
+body > header,
+body > nav {
   background: #13112a;
   border-bottom: 1px solid #3a3860;
 }
