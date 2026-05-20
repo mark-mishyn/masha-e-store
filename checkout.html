@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформлення замовлення — BTStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .order-summary li { display: flex; justify-content: space-between; }
+    @media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><a href="index.html"><strong>BTStore</strong></a></li>
+      </ul>
+      <ul>
+        <li>
+          <details class="dropdown">
+            <summary>Каталог</summary>
+            <ul>
+              <li><a href="hoodies.html">Худі</a></li>
+              <li><a href="caps.html">Кепки</a></li>
+              <li><a href="socks.html">Шкарпетки</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="news.html">Новини</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>Інфо</summary>
+            <ul>
+              <li><a href="about.html">Про нас</a></li>
+              <li><a href="delivery.html">Доставка</a></li>
+              <li><a href="returns.html">Повернення</a></li>
+              <li><a href="faq.html">Часті питання</a></li>
+              <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" x-data="{
+    delivery: 'nova',
+    payment: 'cod',
+    submitted: false,
+    submit() { this.submitted = true; }
+  }">
+    <h1>Оформлення замовлення</h1>
+
+    <template x-if="submitted">
+      <article style="text-align:center; padding: 3rem 1rem;">
+        <h2>Дякуємо за замовлення!</h2>
+        <p>Ми отримали ваше замовлення і зв'яжемось з вами найближчим часом для підтвердження.</p>
+        <a href="index.html" role="button">На головну</a>
+      </article>
+    </template>
+
+    <template x-if="!submitted">
+      <div class="checkout-grid">
+        <div>
+          <h2>Контактні дані</h2>
+          <form @submit.prevent="submit()">
+            <div class="grid">
+              <label>
+                Ім'я
+                <input type="text" placeholder="Іван" required>
+              </label>
+              <label>
+                Прізвище
+                <input type="text" placeholder="Петренко" required>
+              </label>
+            </div>
+            <label>
+              Телефон
+              <input type="tel" placeholder="+38 (0__) ___-__-__" required>
+            </label>
+            <label>
+              Email
+              <input type="email" placeholder="ivan@example.com">
+            </label>
+
+            <h2>Доставка</h2>
+            <fieldset>
+              <label>
+                <input type="radio" name="delivery" value="nova" x-model="delivery">
+                Нова Пошта (відділення / поштомат)
+              </label>
+              <label>
+                <input type="radio" name="delivery" value="ukr" x-model="delivery">
+                Укрпошта
+              </label>
+              <label>
+                <input type="radio" name="delivery" value="courier" x-model="delivery">
+                Кур'єр (тільки Київ)
+              </label>
+            </fieldset>
+
+            <template x-if="delivery === 'nova' || delivery === 'ukr'">
+              <div>
+                <label>
+                  Місто
+                  <input type="text" placeholder="Київ">
+                </label>
+                <label>
+                  Відділення / поштомат №
+                  <input type="text" placeholder="№ 12">
+                </label>
+              </div>
+            </template>
+
+            <template x-if="delivery === 'courier'">
+              <label>
+                Адреса доставки
+                <input type="text" placeholder="вул. Хрещатик, 1, кв. 5">
+              </label>
+            </template>
+
+            <h2>Оплата</h2>
+            <fieldset>
+              <label>
+                <input type="radio" name="payment" value="cod" x-model="payment">
+                Накладений платіж (оплата при отриманні)
+              </label>
+              <label>
+                <input type="radio" name="payment" value="card" x-model="payment">
+                Картка онлайн (Visa / Mastercard)
+              </label>
+            </fieldset>
+
+            <label>
+              Коментар до замовлення
+              <textarea placeholder="Додаткові побажання..."></textarea>
+            </label>
+
+            <button type="submit">Підтвердити замовлення</button>
+          </form>
+        </div>
+
+        <div>
+          <h2>Ваше замовлення</h2>
+          <article>
+            <ul class="order-summary" style="list-style:none; padding:0">
+              <li><span>Худі Classic Black (L) × 1</span><span>890 грн</span></li>
+              <li><span>Кепка Snapback Urban × 2</span><span>840 грн</span></li>
+              <li><span>Шкарпетки Colorblock × 1</span><span>145 грн</span></li>
+              <li><span>Худі Vintage Navy (M) × 1</span><span>1 020 грн</span></li>
+            </ul>
+            <hr>
+            <ul class="order-summary" style="list-style:none; padding:0">
+              <li><span>Товари:</span><span>2 895 грн</span></li>
+              <li><span>Доставка:</span><span x-text="delivery === 'courier' ? '100 грн' : 'за тарифом'"></span></li>
+            </ul>
+            <hr>
+            <strong style="display:flex; justify-content:space-between">
+              <span>Разом:</span>
+              <span x-text="delivery === 'courier' ? '2 995 грн' : '2 895 грн + доставка'"></span>
+            </strong>
+          </article>
+          <p><small><a href="delivery.html">Умови доставки</a> | <a href="returns.html">Повернення</a></small></p>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="container">
+    <small>© 2024 BTStore. Всі права захищені. | <a href="about.html">Про нас</a> | <a href="contacts.html">Контакти</a></small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</body>
+</html>

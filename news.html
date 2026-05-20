@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новини — BTStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .news-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 4px; }
+    .news-meta { color: var(--pico-muted-color); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><a href="index.html"><strong>BTStore</strong></a></li>
+      </ul>
+      <ul>
+        <li>
+          <details class="dropdown">
+            <summary>Каталог</summary>
+            <ul>
+              <li><a href="hoodies.html">Худі</a></li>
+              <li><a href="caps.html">Кепки</a></li>
+              <li><a href="socks.html">Шкарпетки</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="news.html">Новини</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>Інфо</summary>
+            <ul>
+              <li><a href="about.html">Про нас</a></li>
+              <li><a href="delivery.html">Доставка</a></li>
+              <li><a href="returns.html">Повернення</a></li>
+              <li><a href="faq.html">Часті питання</a></li>
+              <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" x-data="{ posts }">
+    <h1>Новини</h1>
+    <p>Останні оновлення, акції та корисні матеріали від BTStore.</p>
+
+    <div class="news-grid">
+      <template x-for="post in posts" :key="post.id">
+        <article class="news-card">
+          <img :src="post.image" :alt="post.title">
+          <div class="news-meta">
+            <span x-text="post.date"></span> &middot; <kbd x-text="post.tag"></kbd>
+          </div>
+          <h3 x-text="post.title"></h3>
+          <p x-text="post.excerpt"></p>
+          <a href="#">Читати далі →</a>
+        </article>
+      </template>
+    </div>
+  </main>
+
+  <footer class="container">
+    <small>© 2024 BTStore. Всі права захищені. | <a href="about.html">Про нас</a> | <a href="contacts.html">Контакти</a></small>
+  </footer>
+
+  <script>
+    const posts = [
+      { id: 1, title: 'Нова колекція худі вже в продажу', date: '15 травня 2024', tag: 'Новинки', excerpt: 'Зустрічайте оновлену лінійку худі на літо — нові кольори, легші тканини та покращений крій.', image: 'https://picsum.photos/seed/news1/600/360' },
+      { id: 2, title: 'Знижки до 30% на кепки цього тижня', date: '10 травня 2024', tag: 'Акції', excerpt: 'Тільки до неділі — спеціальні ціни на всі моделі кепок. Не пропустіть найкращі пропозиції сезону.', image: 'https://picsum.photos/seed/news2/600/360' },
+      { id: 3, title: 'Як обрати розмір худі: повний гайд', date: '5 травня 2024', tag: 'Поради', excerpt: 'Розбираємось у розмірній сітці, особливостях оверсайз-фасону та тому, як не помилитись із вибором.', image: 'https://picsum.photos/seed/news3/600/360' },
+      { id: 4, title: 'BTStore тепер доставляє по всій Україні', date: '28 квітня 2024', tag: 'Новини', excerpt: 'Ми розширили географію доставки — тепер замовлення приймаються з будь-якого куточка України через Нову Пошту.', image: 'https://picsum.photos/seed/news4/600/360' },
+      { id: 5, title: 'Шкарпетки — маленька деталь великого стилю', date: '20 квітня 2024', tag: 'Стиль', excerpt: 'Як правильно поєднувати шкарпетки з одягом і чому саме вони завершують будь-який образ.', image: 'https://picsum.photos/seed/news5/600/360' },
+      { id: 6, title: 'Відкриття нового сезону: весна у BTStore', date: '12 квітня 2024', tag: 'Новини', excerpt: 'Весняний сезон стартував! Знайомтесь із оновленим асортиментом та свіжими надходженнями від BTStore.', image: 'https://picsum.photos/seed/news6/600/360' }
+    ]
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</body>
+</html>

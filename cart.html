@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина — BTStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .cart-row { display: grid; grid-template-columns: 80px 1fr auto auto; gap: 1rem; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--pico-muted-border-color); }
+    .cart-row img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; }
+    .cart-total { text-align: right; margin-top: 1.5rem; }
+    .cart-total h3 { margin-bottom: 0.5rem; }
+    @media (max-width: 600px) {
+      .cart-row { grid-template-columns: 60px 1fr; }
+      .cart-row .qty, .cart-row .item-total { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><a href="index.html"><strong>BTStore</strong></a></li>
+      </ul>
+      <ul>
+        <li>
+          <details class="dropdown">
+            <summary>Каталог</summary>
+            <ul>
+              <li><a href="hoodies.html">Худі</a></li>
+              <li><a href="caps.html">Кепки</a></li>
+              <li><a href="socks.html">Шкарпетки</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="news.html">Новини</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>Інфо</summary>
+            <ul>
+              <li><a href="about.html">Про нас</a></li>
+              <li><a href="delivery.html">Доставка</a></li>
+              <li><a href="returns.html">Повернення</a></li>
+              <li><a href="faq.html">Часті питання</a></li>
+              <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" x-data="{
+    items: cartItems,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    },
+    remove(id) {
+      this.items = this.items.filter(i => i.id !== id);
+    }
+  }">
+    <h1>Корзина</h1>
+
+    <template x-if="items.length === 0">
+      <p>Ваша корзина порожня. <a href="hoodies.html">Перейти до каталогу</a></p>
+    </template>
+
+    <template x-if="items.length > 0">
+      <div>
+        <template x-for="item in items" :key="item.id">
+          <div class="cart-row">
+            <img :src="item.image" :alt="item.name">
+            <div>
+              <strong x-text="item.name"></strong><br>
+              <small>Розмір: <span x-text="item.size"></span></small>
+            </div>
+            <div class="qty">
+              <small>Кількість:</small><br>
+              <span x-text="item.qty"></span>
+            </div>
+            <div class="item-total" style="text-align:right">
+              <strong x-text="(item.price * item.qty) + ' грн'"></strong><br>
+              <a href="#" @click.prevent="remove(item.id)" style="font-size:0.85rem; color:var(--pico-del-color)">Видалити</a>
+            </div>
+          </div>
+        </template>
+
+        <div class="cart-total">
+          <p>Доставка: розраховується при оформленні</p>
+          <h3>Разом: <strong x-text="total + ' грн'"></strong></h3>
+          <a href="checkout.html" role="button">Оформити замовлення</a>
+          &nbsp;
+          <a href="hoodies.html" role="button" class="outline">Продовжити покупки</a>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="container">
+    <small>© 2024 BTStore. Всі права захищені. | <a href="about.html">Про нас</a> | <a href="contacts.html">Контакти</a></small>
+  </footer>
+
+  <script>
+    const cartItems = [
+      { id: 1, name: 'Худі Classic Black', size: 'M', qty: 1, price: 890, image: 'https://picsum.photos/seed/hoodie1/400/280' },
+      { id: 2, name: 'Кепка Snapback Grey', size: 'One size', qty: 2, price: 420, image: 'https://picsum.photos/seed/cap2/400/280' },
+      { id: 3, name: 'Шкарпетки Logo Classic', size: '39-42', qty: 1, price: 89, image: 'https://picsum.photos/seed/sock1/400/280' },
+      { id: 4, name: 'Худі Urban Grey', size: 'L', qty: 1, price: 950, image: 'https://picsum.photos/seed/hoodie2/400/280' }
+    ]
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</body>
+</html>
