@@ -36,8 +36,9 @@
 header.container,
 body > header,
 body > nav {
-  background: #13112a;
+  background: linear-gradient(180deg, #1a1735 0%, #13112a 100%);
   border-bottom: 1px solid #3a3860;
+  padding-inline: 1.5rem;
 }
 
 footer.container,
