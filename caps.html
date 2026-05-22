@@ -65,8 +65,12 @@
     <div class="product-grid">
       <template x-for="product in products" :key="product.id">
         <article class="product-card">
-          <img :src="product.image" :alt="product.name">
-          <h3 x-text="product.name"></h3>
+          <a :href="'product.html?id=' + product.id + '&category=caps'">
+            <img :src="product.image" :alt="product.name">
+          </a>
+          <a :href="'product.html?id=' + product.id + '&category=caps'" style="text-decoration:none; color:inherit;">
+            <h3 x-text="product.name"></h3>
+          </a>
           <p x-text="product.description"></p>
           <p>
             <small>Кольори: </small>

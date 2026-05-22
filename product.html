@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — BTStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
+    .detail-img { width: 100%; height: 460px; object-fit: cover; border-radius: 8px; }
+    .variant-pill {
+      display: inline-block;
+      cursor: pointer;
+      padding: 0.3rem 0.85rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--pico-border-color);
+      margin: 0.2rem 0.2rem 0.2rem 0;
+      font-size: 0.9rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .variant-pill.active {
+      border-color: #ff6bff;
+      background: rgba(255,107,255,0.12);
+      color: #ff6bff;
+    }
+    .breadcrumb { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .breadcrumb a { color: var(--pico-muted-color); text-decoration: none; }
+    .breadcrumb a:hover { color: #ff6bff; }
+    .pack-badge {
+      display: inline-block;
+      border: 1px solid #ff6bff;
+      color: #ff6bff;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .add-btn { width: 100%; margin-top: 1.5rem; }
+    @media (max-width: 768px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-img { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><a href="index.html"><strong>BTStore</strong></a></li>
+      </ul>
+      <ul>
+        <li>
+          <details class="dropdown">
+            <summary>Каталог</summary>
+            <ul>
+              <li><a href="hoodies.html">Худі</a></li>
+              <li><a href="caps.html">Кепки</a></li>
+              <li><a href="socks.html">Шкарпетки</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="news.html">Новини</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>Інфо</summary>
+            <ul>
+              <li><a href="about.html">Про нас</a></li>
+              <li><a href="delivery.html">Доставка</a></li>
+              <li><a href="returns.html">Повернення</a></li>
+              <li><a href="faq.html">Часті питання</a></li>
+              <li><a href="contacts.html">Контакти</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" x-data="{
+    product: null,
+    category: '',
+    selected: '',
+    notFound: false,
+    get backLink() {
+      return { hoodies: 'hoodies.html', caps: 'caps.html', socks: 'socks.html' }[this.category] || 'index.html';
+    },
+    get backLabel() {
+      return { hoodies: 'Худі', caps: 'Кепки', socks: 'Шкарпетки' }[this.category] || 'Каталог';
+    },
+    init() {
+      const params = new URLSearchParams(location.search);
+      const id = parseInt(params.get('id'));
+      this.category = params.get('category') || '';
+      const list = allProducts[this.category];
+      if (!list) { this.notFound = true; return; }
+      this.product = list.find(p => p.id === id) || null;
+      if (!this.product) { this.notFound = true; return; }
+      if (this.product.sizes) this.selected = this.product.sizes[0];
+      else if (this.product.colors) this.selected = this.product.colors[0];
+    }
+  }">
+
+    <!-- Not found -->
+    <template x-if="notFound">
+      <div style="text-align:center; padding: 4rem 0;">
+        <h2>Товар не знайдено</h2>
+        <p>Перевірте посилання або поверніться до каталогу.</p>
+        <a href="index.html" role="button" class="outline">← На головну</a>
+      </div>
+    </template>
+
+    <!-- Product detail -->
+    <template x-if="product">
+      <div>
+        <div class="breadcrumb">
+          <a href="index.html">Головна</a> /
+          <a :href="backLink" x-text="backLabel"></a> /
+          <span x-text="product.name"></span>
+        </div>
+
+        <div class="detail-grid">
+          <!-- Image -->
+          <div>
+            <img class="detail-img" :src="product.image" :alt="product.name">
+          </div>
+
+          <!-- Info -->
+          <div>
+            <h1 x-text="product.name"></h1>
+            <p class="price" x-text="product.price + ' грн'" style="font-size:1.6rem; margin-bottom:1rem;"></p>
+
+            <p x-text="product.description"></p>
+            <p x-text="product.longDescription" style="color: var(--pico-muted-color);"></p>
+
+            <!-- Sizes (hoodies) -->
+            <template x-if="product.sizes">
+              <div style="margin: 1rem 0;">
+                <p style="margin-bottom:0.5rem;"><strong>Розмір:</strong> <span x-text="selected"></span></p>
+                <template x-for="size in product.sizes" :key="size">
+                  <span
+                    class="variant-pill"
+                    :class="{ active: selected === size }"
+                    @click="selected = size"
+                    x-text="size"
+                  ></span>
+                </template>
+              </div>
+            </template>
+
+            <!-- Colors (caps) -->
+            <template x-if="product.colors">
+              <div style="margin: 1rem 0;">
+                <p style="margin-bottom:0.5rem;"><strong>Колір:</strong> <span x-text="selected"></span></p>
+                <template x-for="color in product.colors" :key="color">
+                  <span
+                    class="variant-pill"
+                    :class="{ active: selected === color }"
+                    @click="selected = color"
+                    x-text="color"
+                  ></span>
+                </template>
+              </div>
+            </template>
+
+            <!-- Pack (socks) -->
+            <template x-if="product.pack">
+              <div style="margin: 1rem 0;">
+                <span class="pack-badge" x-text="product.pack"></span>
+              </div>
+            </template>
+
+            <a href="cart.html" role="button" class="add-btn">Додати в корзину</a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+  </main>
+
+  <footer class="container">
+    <small>© 2026 BTStore. Всі права захищені. | <a href="about.html">Про нас</a> | <a href="contacts.html">Контакти</a></small>
+  </footer>
+
+  <script>
+    const allProducts = {
+      hoodies: [
+        {
+          id: 1, name: 'Худі Classic Black', price: 890,
+          description: 'Класичне чорне худі з м\'яким начосом всередині. Ідеально для прохолодних днів.',
+          longDescription: 'Виготовлено з суміші бавовни та поліестеру (80/20). Щільність тканини 320 г/м². Подвійний капюшон із плоскими тасьмами, кенгуру-кишеня, рубчасті манжети та низ. Машинне прання при 30°C.',
+          image: 'images/hoody-1.jpeg', sizes: ['S','M','L','XL']
+        },
+        {
+          id: 2, name: 'Худі Urban Grey', price: 950,
+          description: 'Сіре міське худі оверсайз фасону з кенгуру-кишенею та затяжками на капюшоні.',
+          longDescription: 'Оверсайз крій для вільної посадки — рекомендуємо обирати свій звичний розмір. Тканина 300 г/м², матова поверхня без ворсу. Затяжки з металевими наконечниками, потайна кишеня на блискавці всередині.',
+          image: 'images/hoody-2.jpeg', sizes: ['S','M','L','XL','XXL']
+        },
+        {
+          id: 3, name: 'Худі Street White', price: 870,
+          description: 'Біле вуличне худі з принтом на грудях. Легкий матеріал, зручний крій.',
+          longDescription: 'Принт нанесено методом прямого друку DTG — стійкий до прання, не тріскається. Тканина 260 г/м², злегка приталений крій. Підходить для демісезонного носіння. Не рекомендується прасувати по принту.',
+          image: 'images/hoody-3.jpeg', sizes: ['XS','S','M','L']
+        },
+        {
+          id: 4, name: 'Худі Vintage Navy', price: 1020,
+          description: 'Темно-синє худі у вінтажному стилі з вишитим логотипом. Преміум-якість.',
+          longDescription: 'Вишивка виконана нитками Madeira на вишивальній машині — об\'ємна, рельєфна, стійка до зносу. Тканина преміум-класу 340 г/м%, 100% кільцева бавовна. Крій regular fit, плечові шви спущені.',
+          image: 'images/hoody-4.jpeg', sizes: ['S','M','L','XL']
+        },
+        {
+          id: 5, name: 'Худі Olive Cargo', price: 980,
+          description: 'Оливкове худі у стилі карго з об\'ємними кишенями та щільним матеріалом.',
+          longDescription: 'Чотири зовнішні кишені — дві стандартні та дві карго на стегнах із клапанами на кнопках. Тканина ripstop 280 г/м², стійка до дрібних механічних пошкоджень. Регульовані манжети з ремінцями.',
+          image: 'images/hoody-5.jpeg', sizes: ['S','M','L','XL']
+        },
+        {
+          id: 6, name: 'Худі Sport Edition', price: 1050,
+          description: 'Спортивне худі з технічної тканини з відведенням вологи. Для активного способу життя.',
+          longDescription: 'Технологія DryFit відводить вологу від шкіри під час тренувань. Плоскі шви не натирають. Бічні вентиляційні вставки з сітки. Відбиваючий логотип для безпеки у темряві. Рекомендується для бігу, велоспорту, залу.',
+          image: 'images/hoody-6.jpeg', sizes: ['XS','S','M','L','XL']
+        }
+      ],
+      caps: [
+        {
+          id: 1, name: 'Кепка Classic Logo', price: 390,
+          description: 'Класична бейсболка з вишитим логотипом. Регульована застібка ззаду.',
+          longDescription: 'Шестипанельна конструкція із жорстким козирком. Матеріал — 100% бавовна чино. Застібка-пряжка з металевими деталями. Вишивка логотипу BTStore на передній панелі, розмір регулюється під будь-яку голову.',
+          image: 'https://picsum.photos/seed/cap1/600/460', colors: ['Чорний', 'Білий']
+        },
+        {
+          id: 2, name: 'Кепка Snapback Grey', price: 420,
+          description: 'Сіра кепка-снепбек із плоским козирком. Універсальний розмір.',
+          longDescription: 'П\'ятипанельна кепка у streetwear-стилі. Плаский козирок із жорсткою окантовкою. Застібка snapback регулюється від 54 до 60 см. Вишита аплікація на козирку, тканий ярлик збоку.',
+          image: 'https://picsum.photos/seed/cap2/600/460', colors: ['Сірий', 'Темно-синій']
+        },
+        {
+          id: 3, name: 'Кепка Dad Hat Beige', price: 350,
+          description: 'М\'яка кепка у стилі dad hat із пастельного бежевого кольору. Легка та зручна.',
+          longDescription: 'Неструктурована м\'яка конструкція — кепка набуває форми голови. Матеріал: промитий котон для приємної текстури. Металева застібка-кільце ззаду. Мінімалістичний тонований вишитий логотип. Ідеальна для щоденного носіння.',
+          image: 'https://picsum.photos/seed/cap3/600/460', colors: ['Бежевий', 'Оливковий']
+        },
+        {
+          id: 4, name: 'Кепка 5-Panel Black', price: 450,
+          description: 'П\'ятипанельна кепка з принтом ззаду. Вузький козирок, сучасний крій.',
+          longDescription: 'Дизайнерський принт на задній панелі у стилі графіті — кожна кепка унікальна за деталями. Вузький вигнутий козирок, нейлонова підкладка для комфорту. Стрепбек-застібка з логотипованою пряжкою. Підходить для міського та спортивного образу.',
+          image: 'https://picsum.photos/seed/cap4/600/460', colors: ['Чорний']
+        }
+      ],
+      socks: [
+        {
+          id: 1, name: 'Шкарпетки Logo Classic', price: 89,
+          description: 'Класичні шкарпетки середньої висоти з логотипом BTStore на гомілці.',
+          longDescription: 'Склад: 80% бавовна, 15% поліамід, 5% еластан. Розмір 36–45. Посилене склепіння стопи та вафельна текстура на підошві для кращого зчеплення. Вишитий логотип на гомілці не вигорає після прання.',
+          image: 'https://picsum.photos/seed/sock1/600/460', pack: 'Упаковка: 3 пари'
+        },
+        {
+          id: 2, name: 'Шкарпетки Stripe Low', price: 75,
+          description: 'Короткі шкарпетки зі смугастим принтом. Ідеальні для кросівок.',
+          longDescription: 'Низький крій — не видно з-під кросівок. Смугастий жакардовий візерунок вплетений у тканину, не витирається. Силіконова вставка на п\'яті утримує шкарпетку на місці. Склад: 75% бавовна, 20% нейлон, 5% еластан.',
+          image: 'https://picsum.photos/seed/sock2/600/460', pack: 'Упаковка: 3 пари'
+        },
+        {
+          id: 3, name: 'Шкарпетки Cozy High', price: 110,
+          description: 'Теплі довгі шкарпетки з начосом. Для холодних днів вдома та надворі.',
+          longDescription: 'Внутрішня поверхня з начосом утримує тепло. Висота до коліна, не спадають. Склад: 60% вовна мериносу, 35% акрил, 5% еластан. Рекомендується ручне прання або делікатна програма при 30°C. Два кольорові варіанти в упаковці.',
+          image: 'https://picsum.photos/seed/sock3/600/460', pack: 'Упаковка: 2 пари'
+        },
+        {
+          id: 4, name: 'Шкарпетки Sport Crew', price: 95,
+          description: 'Спортивні шкарпетки з посиленою п\'ятою та носком. Для активного відпочинку.',
+          longDescription: 'Компресійна стрічка по склепінню стопи зменшує втому при тривалих навантаженнях. Вентиляційні зони на підйомі. Посилені п\'ята та носок витримують інтенсивне тертя. Склад: 70% бавовна CoolMax, 25% нейлон, 5% еластан.',
+          image: 'https://picsum.photos/seed/sock4/600/460', pack: 'Упаковка: 3 пари'
+        }
+      ]
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</body>
+</html>
